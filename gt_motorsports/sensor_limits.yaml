@@ -1,0 +1,104 @@
+# sensor_limits.yaml
+# Expected operating ranges for each sensor channel.
+# Values are in the units of the parsed DataFrame column.
+# flag_level: "warn" = yellow, "error" = red in health dashboard.
+
+sensors:
+  imu_lat_g:
+    display: "Lateral G"
+    unit: "G"
+    min: -4.0
+    max: 4.0
+    flag_level: warn
+    notes: "Formula SAE cars typically peak ~3 G lateral; beyond ±4 G is suspect"
+
+  imu_lon_g:
+    display: "Longitudinal G"
+    unit: "G"
+    min: -4.0
+    max: 4.0
+    flag_level: warn
+    notes: "Hard braking ~2–3 G, hard accel ~1–2 G"
+
+  imu_vert_g:
+    display: "Vertical G"
+    unit: "G"
+    min: -3.0
+    max: 3.0
+    flag_level: warn
+    notes: "Includes 1 G gravity bias; peaks over curbs expected"
+
+  imu_pitch_dps:
+    display: "Gyro Pitch"
+    unit: "°/s"
+    min: -300.0
+    max: 300.0
+    flag_level: warn
+
+  imu_roll_dps:
+    display: "Gyro Roll"
+    unit: "°/s"
+    min: -300.0
+    max: 300.0
+    flag_level: warn
+
+  imu_yaw_dps:
+    display: "Gyro Yaw"
+    unit: "°/s"
+    min: -300.0
+    max: 300.0
+    flag_level: warn
+
+  damper_fl_pct:
+    display: "Damper FL"
+    unit: "%"
+    min: -5.0
+    max: 100.0
+    expected_idle_min: -2.0
+    expected_idle_max: 2.0
+    flag_level: error
+    notes: "Should read ~0% at rest; persistent non-zero = calibration offset"
+
+  damper_fr_pct:
+    display: "Damper FR"
+    unit: "%"
+    min: -5.0
+    max: 100.0
+    expected_idle_min: -2.0
+    expected_idle_max: 2.0
+    flag_level: error
+    notes: "Currently reads ~11.6% at rest — zero-offset calibration needed"
+
+  damper_rl_pct:
+    display: "Damper RL"
+    unit: "%"
+    min: -5.0
+    max: 100.0
+    expected_idle_min: -2.0
+    expected_idle_max: 2.0
+    flag_level: error
+
+  damper_rr_pct:
+    display: "Damper RR"
+    unit: "%"
+    min: -5.0
+    max: 100.0
+    expected_idle_min: -2.0
+    expected_idle_max: 2.0
+    flag_level: error
+
+  speed_kph:
+    display: "Vehicle Speed"
+    unit: "km/h"
+    min: 0.0
+    max: 130.0
+    flag_level: warn
+    notes: "FSAE endurance top speed ~100 km/h; above 130 is suspicious"
+
+  rpm:
+    display: "Engine RPM"
+    unit: "rpm"
+    min: 0.0
+    max: 14000.0
+    flag_level: error
+    notes: "Redline ~13500 rpm for typical FSAE engine; above 14k = sensor issue"
